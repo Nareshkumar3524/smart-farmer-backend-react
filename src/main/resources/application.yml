@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: smart-farmer-assistance
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/smart_farmer_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 25MB
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+
+# File upload configuration (local filesystem)
+app:
+  upload:
+    dir: ${user.home}/smart-farmer-uploads
+    max-file-size: 5MB
+    max-files-per-issue: 5
+    allowed-extensions: jpg,jpeg,png,gif,webp
+  # For AWS S3 (set use-s3: true when ready)
+  s3:
+    use-s3: false
+    bucket-name: smart-farmer-uploads
+    region: us-east-1
+
+# JWT configuration
+jwt:
+  secret: ${JWT_SECRET:SmartFarmerAssistanceSystemSecretKeyForJWTTokenGeneration2024MinLength}
+  expiration-ms: 86400000  # 24 hours
+
+# Server
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# Swagger
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+# Logging
+logging:
+  level:
+    com.smartfarmer: INFO
+    org.springframework.security: WARN
